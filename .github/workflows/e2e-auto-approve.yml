@@ -47,6 +47,7 @@ jobs:
         with:
           deployed_url: ${{ inputs.deployed_url }}
           npm_auth_token: ${{ secrets.NPM_TOKEN }}
+          node_version: ${{ vars.NODE_VERSION }}
 
       - name: 💼 Auto commit on approved backstop
         uses: stefanzweifel/git-auto-commit-action@v7
