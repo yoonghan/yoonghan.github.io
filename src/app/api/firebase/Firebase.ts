@@ -1,4 +1,6 @@
-import admin from "firebase-admin"
+import { cert, getApps, initializeApp } from "firebase-admin/app"
+import { getFirestore } from "firebase-admin/firestore"
+import { getStorage } from "firebase-admin/storage"
 import { hasEmptyValueInObject } from "@/components/utils/common/object"
 
 const getFirebaseCredential = (validCredentials: {
@@ -53,21 +55,19 @@ export class Firebase {
 	public static readonly getFirebaseInitializeApp = () => {
 		const validCredentials = this.getValidCredentials()
 		/* istanbul ignore next */
-		if (admin.apps.length === 0) {
-			admin.initializeApp({
-				credential: admin.credential.cert(
-					getFirebaseCredential(validCredentials),
-				),
+		if (getApps().length === 0) {
+			return initializeApp({
+				credential: cert(getFirebaseCredential(validCredentials)),
 				storageBucket: validCredentials.FIREBASE_BUCKET,
 				databaseURL: validCredentials.FIREBASE_DATABASE_URL,
 			})
 		}
-		return admin
+		return getApps()[0]
 	}
 
 	public static readonly getStorageBucket = () =>
-		Firebase.getFirebaseInitializeApp().storage().bucket()
+		getStorage(Firebase.getFirebaseInitializeApp()).bucket()
 
 	public static readonly getFirestore = () =>
-		Firebase.getFirebaseInitializeApp().firestore()
+		getFirestore(Firebase.getFirebaseInitializeApp())
 }
