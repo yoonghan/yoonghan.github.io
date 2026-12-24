@@ -29,48 +29,45 @@ vi.mock("firebase-admin/auth", () => ({
 	}),
 }))
 
-vi.mock("firebase-admin", () => {
-	const adminMock = {
-		apps: [], //to ensure only firebase is initialize once.
-		credential: {
-			cert: vi.fn(),
-		},
-		initializeApp: vi.fn(),
+vi.mock("firebase-admin/app", () => ({
+	getApps: () => [], //to ensure only firebase is initialize once.
+	cert: vi.fn(),
+	initializeApp: vi.fn(() => ({})),
+}))
 
-		storage: () => ({
-			bucket: () => ({
-				file: () => ({
-					createWriteStream: createStream,
-					get: fileReturnedMock,
-				}),
+vi.mock("firebase-admin/storage", () => ({
+	getStorage: () => ({
+		bucket: () => ({
+			file: () => ({
+				createWriteStream: createStream,
+				get: fileReturnedMock,
 			}),
 		}),
-		firestore: () => ({
-			collection: () => ({
-				doc: () => ({
-					set: () => {},
-					get: storeCollectionGet,
-				}),
-				get: () => ({
-					docs: [
-						{
-							id: 1,
-							data: () => ({
-								source: "Cron",
-								method: "GET",
-								createdAt: "2024-12-01T01:01:01.293Z",
-							}),
-						},
-					],
-				}),
+	}),
+}))
+
+vi.mock("firebase-admin/firestore", () => ({
+	getFirestore: () => ({
+		collection: () => ({
+			doc: () => ({
+				set: () => {},
+				get: storeCollectionGet,
+			}),
+			get: () => ({
+				docs: [
+					{
+						id: 1,
+						data: () => ({
+							source: "Cron",
+							method: "GET",
+							createdAt: "2024-12-01T01:01:01.293Z",
+						}),
+					},
+				],
 			}),
 		}),
-	}
-	return {
-		...adminMock,
-		default: adminMock,
-	}
-})
+	}),
+}))
 
 const setStoreCollectionGetReturn = (toFail) => {
 	if (toFail) {
