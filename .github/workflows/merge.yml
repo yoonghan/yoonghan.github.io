@@ -52,14 +52,6 @@ jobs:
           echo "---"
           cat next.config.mjs
 
-      - name: Cache dependencies
-        id: cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ./node_modules
-          key: modules-node-${{ hashFiles('package-lock.json') }}
-
       - name: Remove Api actions
         run: |
           rm -rf src/app/api
@@ -177,7 +169,6 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            ./node_modules
             ~/.cache/ms-playwright
           key: modules-node-chrome-playwright-${{ hashFiles('package-lock.json') }}
 
