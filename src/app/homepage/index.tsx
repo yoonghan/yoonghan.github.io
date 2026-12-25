@@ -55,7 +55,7 @@ function Homepage() {
 				>
 					<article className="text-center">
 						<h2 className="text-3xl pb-12">
-							The Evolution of Walcron: A Strategic Shift
+							The Evolution of Walcron
 						</h2>
 						<div className="text-justify">
 							Every architecture has a "shelf life." As the web
