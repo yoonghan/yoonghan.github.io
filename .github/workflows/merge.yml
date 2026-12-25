@@ -41,6 +41,12 @@ jobs:
           cache: "npm"
           registry-url: https://npm.pkg.github.com/
 
+      - name: 📥 Download deps
+        run: |
+          npm ci --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
       - name: Override extended nextjs
         run: |
           echo "module.exports = {}" > extended.next.config.mjs
