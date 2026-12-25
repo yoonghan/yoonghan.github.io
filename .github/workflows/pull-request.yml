@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      TO_APPROVE: ${{ steps.autoapproval.outputs.BACKSTOP_APPROVED }}
+      TO_APPROVE: ${{ steps.autoapproval.outputs.VISUAL_APPROVED }}
     steps:
       - name: 🛑 Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.13.1
@@ -23,13 +23,13 @@ jobs:
         shell: bash
         run: |
           APPROVE_RUN_NUMBER=`cat ./visual.approve`
-          echo "Approved Backstop number: ${APPROVE_RUN_NUMBER}"
+          echo "Approved visual number: ${APPROVE_RUN_NUMBER}"
           echo approve [$APPROVE_RUN_NUMBER]
           echo
           if [ "$APPROVE_RUN_NUMBER" = "$GITHUB_RUN_NUMBER" ]; then
-              echo "BACKSTOP_APPROVED=true" >> $GITHUB_OUTPUT
+              echo "VISUAL_APPROVED=true" >> $GITHUB_OUTPUT
           else
-              echo "BACKSTOP_APPROVED=false" >> $GITHUB_OUTPUT
+              echo "VISUAL_APPROVED=false" >> $GITHUB_OUTPUT
           fi
 
   Approve:

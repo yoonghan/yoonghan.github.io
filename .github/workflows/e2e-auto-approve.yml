@@ -42,7 +42,7 @@ jobs:
           token: ${{ secrets.PAT }} # GITHUB_TOKEN cannot be used here as commit to pr will not recreate a new pull-request
           ref: ${{ inputs.branch }}
 
-      - name: ✅ Approve Backstop
+      - name: ✅ Approve visual snapshots
         uses: ./.github/actions/approve
         with:
           deployed_url: ${{ inputs.deployed_url }}
