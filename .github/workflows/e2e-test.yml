@@ -39,7 +39,6 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            ./node_modules
             ~/.cache/ms-playwright
           key: modules-node-chrome-playwright-${{ hashFiles('package-lock.json') }}
 
@@ -105,7 +104,6 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            ./node_modules
             ~/.cache/ms-playwright
           key: modules-node-chrome-playwright-${{ hashFiles('package-lock.json') }}
 
