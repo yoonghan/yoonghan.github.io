@@ -68,7 +68,7 @@
 		"firebase-admin": "^14.5.1",
 		"isomorphic-fetch": "^3.0.0",
 		"jsdom": "^29.1.1",
-		"knip": "^6.16.1",
+		"knip": "^6.57.0",
 		"postcss": "^8.5.30",
 		"pusher-js": "^8.4.0",
 		"react-bell-chat": "^1.0.53",
