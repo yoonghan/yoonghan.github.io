@@ -28,10 +28,10 @@ The project uses a multi-layered testing strategy:
     ```bash
     npm run smoke:test
     ```
-*   **Visual Regression Tests:** Use BackstopJS for visual regression testing:
+*   **Visual Regression Tests:** Use Playwright screenshots (`visual.playwright.config.ts`, `src/__e2e__/visual.spec.ts`):
     ```bash
-    npm run backstop:test
-    npm run backstop:approve
+    npm run visual:test
+    npm run visual:approve
     ```
 
 ### Linting

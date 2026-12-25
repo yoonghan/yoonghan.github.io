@@ -35,10 +35,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-#backstopjs
-backstop_data/html_report/
-bitmaps_test/
-bitmaps_local_test/
+# visual regression (playwright)
+/visual-results
 
 Walcron.code-workspace
 

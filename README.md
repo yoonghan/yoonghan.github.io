@@ -46,12 +46,12 @@ flowchart LR;
     npm run test:ci
     ```
 
-    For BackstopJS - regression for view and approve website design UI
-    **Note**: that browser executes differently in OS, especially font's. In this case use the approved generated backstopJS snapshots directly from the OS/Docker container.
+    For visual regression (Playwright screenshots) - regression for view and approve website design UI
+    **Note**: that browser executes differently in OS, especially font's. In this case use the approved snapshots generated on Linux (CI), baselines are suffixed `-linux.png`.
 
     ```bash
-    npm run backstop:test  //To test
-    npm run backstop:approve // Approve the new website ok
+    npm run visual:test  //To test
+    npm run visual:approve // Approve the new website ok
     ```
 
     To stop animation, append query string to use `animate-none` class
@@ -106,7 +106,7 @@ flowchart LR;
 
 ![GitHub Workflow Architecture](public/img/workflow-architecture.svg)
 
-In case there is a need to generate a new backstopJS approved page.
+In case there is a need to generate a new approved visual snapshot.
 
 <details>
     <summary>Using Github Actions</summary>
@@ -121,8 +121,7 @@ In case there is a need to generate a new backstopJS approved page.
 <details>
     <summary>By pull request / action</summary>
 
-    1. Download the artifacts generated in "Summary" of the latest build. Replace generated snapshot in backstop*data/bitmaps_test/*/!failed\_.png
-    2. replace into bitmaps_reference.
+    1. Download the artifacts generated in "Summary" of the latest build. Copy the `*-actual.png` files, renaming to the expected name (drop `-actual`), into `src/__e2e__/visual.spec.ts-snapshots/`.
 </details>
 <details>
     <summary>Auto approval _(Recommended)_</summary>
@@ -131,8 +130,8 @@ In case there is a need to generate a new backstopJS approved page.
     2. OR view latest running script in github's _Actions_ tab for _Validation_ workflow.
     3. Execute the command below and it will auto-approve and rerun _Validation_ workflow again.
     ```bash
-    echo ${running no# +1} > backstopjs.approve
-    git add backstopjs.approve
+    echo ${running no# +1} > visual.approve
+    git add visual.approve
     git push
     ```
 
