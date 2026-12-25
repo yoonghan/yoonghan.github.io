@@ -23,8 +23,7 @@ jobs:
         shell: bash
         run: |
           APPROVE_RUN_NUMBER=`cat ./visual.approve`
-          echo "Approved visual number: ${APPROVE_RUN_NUMBER}"
-          echo approve [$APPROVE_RUN_NUMBER]
+          echo "Approved visual [$APPROVE_RUN_NUMBER] - github [${GITHUB_RUN_NUMBER}]"
           echo
           if [ "$APPROVE_RUN_NUMBER" = "$GITHUB_RUN_NUMBER" ]; then
               echo "VISUAL_APPROVED=true" >> $GITHUB_OUTPUT
