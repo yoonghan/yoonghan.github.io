@@ -7,14 +7,14 @@ const acceptTerms = (context: BrowserContext, baseURL: string | undefined) =>
 test.describe("Visual Regression Tests", () => {
 	test("Homepage", async ({ page }) => {
 		await page.goto("/?animate=none");
-		await page.waitForTimeout(1200); // from backstop delay
+		await page.waitForTimeout(1200);
 		await expect(page).toHaveScreenshot("homepage.png", { fullPage: true });
 	});
 
 	test("Homepage with cookie accepted", async ({ page, context, baseURL }) => {
 		await acceptTerms(context, baseURL);
 		await page.goto("/?animate=none");
-		await page.waitForTimeout(500); // from backstop delay
+		await page.waitForTimeout(500);
 		await expect(page).toHaveScreenshot("homepage-cookie.png", { fullPage: true });
 	});
 
@@ -34,7 +34,7 @@ test.describe("Visual Regression Tests", () => {
 		}
 
 		await page.waitForTimeout(2000); // postInteractionWait
-		await expect(page).toHaveScreenshot("homepage-search.png", { fullPage: false, maxDiffPixelRatio: 0.003 }); // backstop misMatchThreshold 0.3
+		await expect(page).toHaveScreenshot("homepage-search.png", { fullPage: false, maxDiffPixelRatio: 0.003 }); // allowed mismatch: 0.3% of pixels
 	});
 
 	test("About Page", async ({ page, context, baseURL }) => {

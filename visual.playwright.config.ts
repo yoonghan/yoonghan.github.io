@@ -8,7 +8,6 @@ const config: PlaywrightTestConfig = {
 	testDir: path.join(__dirname, "src/__e2e__"),
 	testMatch: /visual\.spec\.ts/,
 	retries: 0,
-	// backstop misMatchThreshold was 0.1 (%)
 	expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.001 } },
 	outputDir: "visual-results/",
 
