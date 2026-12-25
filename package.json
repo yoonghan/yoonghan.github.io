@@ -31,7 +31,7 @@
 		"@opentelemetry/exporter-jaeger": "^2.9.0",
 		"@opentelemetry/exporter-trace-otlp-http": "^0.222.0",
 		"@opentelemetry/instrumentation": "^0.220.0",
-		"@opentelemetry/instrumentation-fetch": "~0.300.0",
+		"@opentelemetry/instrumentation-fetch": "^0.223.0",
 		"@opentelemetry/resources": "^2.11.0",
 		"@opentelemetry/sdk-node": "^0.222.0",
 		"@opentelemetry/sdk-trace-base": "^2.9.0",
@@ -84,5 +84,10 @@
 		"vite-tsconfig-paths": "^6.1.1",
 		"vitest": "^5.0.2",
 		"vitest-canvas-mock": "^1.2.0"
+	},
+	"overrides": {
+		"jaeger-client": {
+			"uuid": "^11.1.1"
+		}
 	}
 }
