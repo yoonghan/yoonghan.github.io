@@ -66,7 +66,6 @@ const About = () => {
 							height={403}
 							alt="Walcron Web Authors"
 							className="m-auto w-auto"
-							priority={true}
 						/>
 						<Image
 							src="/img/arrow.svg"

@@ -64,7 +64,7 @@ const uploadIntoSystem = async (
 
 		const writeStream = googleCloud.createWriteStream(option)
 
-		const streamFileUpload = async () => {
+		const streamFileUpload = () => {
 			passthroughStream.pipe(writeStream).on("finish", async () => {
 				try {
 					const uploadedFileUrl = await getUploadedFileUrl(
@@ -78,7 +78,7 @@ const uploadIntoSystem = async (
 			})
 		}
 
-		await streamFileUpload()
+		streamFileUpload()
 	} catch (err: any) {
 		reject(err?.message)
 	}

@@ -9,8 +9,8 @@ type Model = {
 
 function Lifecycle({ models }: Readonly<{ models: Model[] }>) {
 	const drawArrow = (rotation: number) => (
-		// biome-ignore lint/a11y/noSvgWithoutTitle: expected
 		<svg
+			role="presentation"
 			fill="#000000"
 			height="50px"
 			width="50px"
