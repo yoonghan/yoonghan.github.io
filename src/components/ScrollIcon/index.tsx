@@ -8,11 +8,12 @@ interface Props {
 }
 
 const ScrollIcon = ({ scrollContainer, text }: Props) => {
-	const [opacity, setOpacity] = useSpring(() => ({ opacity: 1 }))
+	const [isScrolled, setIsScrolled] = React.useState(false)
+	const opacity = useSpring({ opacity: isScrolled ? 0 : 1 })
 
 	const _controlIconDisplay = React.useCallback(() => {
-		void setOpacity.start({ opacity: 0 })
-	}, [setOpacity])
+		setIsScrolled(true)
+	}, [])
 
 	React.useEffect(() => {
 		if (scrollContainer.current !== null) {
