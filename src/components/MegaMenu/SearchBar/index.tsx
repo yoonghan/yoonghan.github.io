@@ -30,18 +30,18 @@ function SearchBar() {
 
 	const onSwitchClick = useCallback(() => {
 		if (displayRef.current === Display.Menu) {
-			apiButton.start({
+			void apiButton.start({
 				to: { transform: "rotate(180deg)" },
 			})
-			apiCommand.start({
+			void apiCommand.start({
 				to: { scale: 1, height: "4rem", display: "block" },
 			})
 			displayRef.current = Display.Command
 		} else {
-			apiCommand.start({
+			void apiCommand.start({
 				to: { scale: 0, height: "0", display: "none" },
 			})
-			apiButton.start({
+			void apiButton.start({
 				to: { transform: "rotate(0deg)" },
 			})
 			displayRef.current = Display.Menu

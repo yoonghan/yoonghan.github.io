@@ -78,7 +78,7 @@ const uploadIntoSystem = async (
 			})
 		}
 
-		streamFileUpload()
+		await streamFileUpload()
 	} catch (err: any) {
 		reject(err?.message)
 	}

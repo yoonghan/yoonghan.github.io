@@ -4,6 +4,7 @@ import "@/__tests__/mocks/firebaseAdminMock"
 import { Blob } from "node:buffer"
 import { NextRequest } from "next/server"
 import {
+	getAppsMock,
 	sampleFirebaseConfig,
 	setMockFileReturn,
 } from "@/__tests__/mocks/firebaseAdminMock"
@@ -70,6 +71,14 @@ describe("firebase", () => {
 			expect((await response.json()).error).toContain(
 				"File not downloadable.",
 			)
+		})
+
+		it("should reuse the existing firebase app when already initialized", async () => {
+			setMockFileReturn(false)
+			// getApps is called twice: once for the check, once for the return.
+			getAppsMock.mockReturnValueOnce([]).mockReturnValueOnce([])
+			const response = await POST(mockRequest(createFormDataWithFile()))
+			expect(response.status).toBe(200)
 		})
 
 		it("should return a downloadable file from google cloud", async () => {

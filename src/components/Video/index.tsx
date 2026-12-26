@@ -32,7 +32,7 @@ const Video = ({
 	const hoverVideo = () => {
 		if (videoRef.current !== null) {
 			videoRef.current.style.opacity = "1"
-			videoRef.current.play()
+			void videoRef.current.play()
 			setPlaying(true)
 		}
 	}

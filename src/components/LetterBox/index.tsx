@@ -19,7 +19,7 @@ const LetterBox = () => {
 	}
 
 	const onSendButtonClick = useCallback(() => {
-		confirm({
+		void confirm({
 			writeFrom: name.trim(),
 			writeTo: email,
 			onCancel: () => {

@@ -1,7 +1,9 @@
-const { fileReturnedMock, storeCollectionGet, createStream } = vi.hoisted(() => {
+const { fileReturnedMock, storeCollectionGet, createStream, getAppsMock } = vi.hoisted(() => {
 	const stream = require("node:stream")
 	const fileReturnedMock = vi.fn()
 	const storeCollectionGet = vi.fn()
+	//default: no app initialized, to ensure only firebase is initialize once.
+	const getAppsMock = vi.fn(() => [])
 	const createStream = () => {
 		const streamData = new stream.Writable()
 		streamData._write = (_chunk, _encoding, done) => {
@@ -9,7 +11,7 @@ const { fileReturnedMock, storeCollectionGet, createStream } = vi.hoisted(() => 
 		}
 		return streamData
 	}
-	return { fileReturnedMock, storeCollectionGet, createStream }
+	return { fileReturnedMock, storeCollectionGet, createStream, getAppsMock }
 })
 
 const sampleFirebaseConfig = {
@@ -30,7 +32,7 @@ vi.mock("firebase-admin/auth", () => ({
 }))
 
 vi.mock("firebase-admin/app", () => ({
-	getApps: () => [], //to ensure only firebase is initialize once.
+	getApps: getAppsMock,
 	cert: vi.fn(),
 	initializeApp: vi.fn(() => ({})),
 }))
@@ -101,4 +103,9 @@ const setMockFileReturn = (toFail) => {
 	}
 }
 
-export { sampleFirebaseConfig, setMockFileReturn, setStoreCollectionGetReturn }
+export {
+	getAppsMock,
+	sampleFirebaseConfig,
+	setMockFileReturn,
+	setStoreCollectionGetReturn,
+}
