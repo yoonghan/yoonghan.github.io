@@ -11,7 +11,7 @@ const ScrollIcon = ({ scrollContainer, text }: Props) => {
 	const [opacity, setOpacity] = useSpring(() => ({ opacity: 1 }))
 
 	const _controlIconDisplay = React.useCallback(() => {
-		setOpacity.start({ opacity: 0 })
+		void setOpacity.start({ opacity: 0 })
 	}, [setOpacity])
 
 	React.useEffect(() => {

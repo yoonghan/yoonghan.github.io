@@ -185,7 +185,7 @@ describe("CommandBar", () => {
 		})
 
 		it("should attach share", () => {
-			const sharedCallback = vi.fn()
+			const sharedCallback = vi.fn().mockResolvedValue(undefined)
 			window.navigator.share = sharedCallback
 			render(<div>{createCommandBar()("share")}</div>)
 			expect(sharedCallback).toHaveBeenCalledWith({
@@ -193,6 +193,12 @@ describe("CommandBar", () => {
 				text: "An awesome website.",
 				url: "https://www.walcron.com",
 			})
+		})
+
+		it("should not attach failedshare", () => {
+			const sharedCallback = vi.fn().mockRejectedValue(new DOMException("cancelled", "AbortError"))
+			window.navigator.share = sharedCallback
+			render(<div>{createCommandBar()("share")}</div>)
 		})
 	})
 

@@ -16,7 +16,7 @@ export const useWebRtc = (
 		(sdp: RTCSessionDescriptionInit) => {
 			if (callerRef.current) {
 				if (callerRef.current.localDescription) {
-					callerRef.current.setRemoteDescription(sdp)
+					void callerRef.current.setRemoteDescription(sdp)
 				} else {
 					errorCallback("WebRtc offer needs to be provided first")
 				}
@@ -31,8 +31,8 @@ export const useWebRtc = (
 		(trigger: (localDesc: RTCSessionDescriptionInit) => void) => {
 			if (callerRef.current) {
 				const caller = callerRef.current
-				caller.createOffer(offerOptions).then((desc) => {
-					caller.setLocalDescription(desc)
+				void caller.createOffer(offerOptions).then((desc) => {
+					void caller.setLocalDescription(desc)
 					trigger(desc)
 				})
 			} else {
@@ -91,9 +91,9 @@ export const useWebRtc = (
 		) => {
 			if (callerRef.current) {
 				const caller = callerRef.current
-				caller.setRemoteDescription(sdp)
-				caller.createAnswer().then((answerSdp) => {
-					caller.setLocalDescription(answerSdp)
+				void caller.setRemoteDescription(sdp)
+				void caller.createAnswer().then((answerSdp) => {
+					void caller.setLocalDescription(answerSdp)
 					trigger(answerSdp)
 				})
 			} else {
@@ -106,7 +106,7 @@ export const useWebRtc = (
 	const addIceCandidate = useCallback(
 		(candidate: RTCIceCandidate) => {
 			if (callerRef.current) {
-				callerRef.current.addIceCandidate(candidate)
+				void callerRef.current.addIceCandidate(candidate)
 			} else {
 				errorCallback("WebRtc has not been initialized")
 			}

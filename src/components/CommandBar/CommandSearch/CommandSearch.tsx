@@ -106,11 +106,15 @@ export const AvailableInput: ICommand = {
 		action: EnumAction.COMMAND,
 		exec: () => {
 			if (navigator.share) {
-				navigator.share({
-					title: "Walcron",
-					text: "An awesome website.",
-					url: site.url,
-				})
+				navigator
+					.share({
+						title: "Walcron",
+						text: "An awesome website.",
+						url: site.url,
+					})
+					.catch(() => {
+						// Fire and forget: a cancelled share is not an error.
+					})
 				// biome-ignore lint/complexity/noUselessFragments: Not working
 				return <></>
 			} else {

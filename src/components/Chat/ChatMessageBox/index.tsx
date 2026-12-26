@@ -78,12 +78,12 @@ const ChatMessageBox = forwardRef<MessageHandler, Props>(
 
 		const dropFileWithMessage = dropFile(sendFileMessage)
 
-		const onDrop = (acceptedFiles: File[]) => {
+		const onDrop = async (acceptedFiles: File[]) => {
 			const filesToUpload = acceptedFiles
 			if (inputRef.current) {
 				inputRef.current.value = ""
 			}
-			confirm({
+			await confirm({
 				title: "Upload File",
 				onYesClick: () => {
 					filesToUpload && dropFileWithMessage(filesToUpload)

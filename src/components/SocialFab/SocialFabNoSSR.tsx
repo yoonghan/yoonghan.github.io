@@ -7,7 +7,7 @@ const SocialFabNoSSR = () => {
 	const confirm = useDialogCreation(EmailSender)
 
 	const onOpenEmail = () => {
-		confirm({
+		void confirm({
 			writeFrom: "",
 			writeTo: email,
 			onCancel: () => {},
