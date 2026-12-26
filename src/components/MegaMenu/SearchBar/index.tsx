@@ -1,52 +1,26 @@
 import "@yoonghan/walcron-microfrontend-shared/dist/style.css"
 import { faSearch } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { animated, useChain, useSpring, useSpringRef } from "@react-spring/web"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { animated, useSpring } from "@react-spring/web"
+import { useCallback, useEffect, useState } from "react"
 import CommandBar from "@/components/CommandBar"
-
-enum Display {
-	Menu,
-	Command,
-}
 
 function SearchBar() {
 	const [isJsEnabled, setIsJsEnabled] = useState(false)
-	const displayRef = useRef(Display.Menu)
+	const [isCommand, setIsCommand] = useState(false)
 
-	const menuRef = useSpringRef()
-	const commandRef = useSpringRef()
-	const [springCommand, apiCommand] = useSpring(() => ({
-		ref: commandRef,
-		from: { display: "none", scale: 0, height: "0" },
-	}))
-
-	useChain([menuRef, commandRef])
-	const [springButton, apiButton] = useSpring(() => ({
-		from: { transform: "rotate(0deg)" },
-	}))
-
-	useChain([menuRef, commandRef])
+	const springCommand = useSpring({
+		scale: isCommand ? 1 : 0,
+		height: isCommand ? "4rem" : "0",
+		display: isCommand ? "block" : "none",
+	})
+	const springButton = useSpring({
+		transform: isCommand ? "rotate(180deg)" : "rotate(0deg)",
+	})
 
 	const onSwitchClick = useCallback(() => {
-		if (displayRef.current === Display.Menu) {
-			void apiButton.start({
-				to: { transform: "rotate(180deg)" },
-			})
-			void apiCommand.start({
-				to: { scale: 1, height: "4rem", display: "block" },
-			})
-			displayRef.current = Display.Command
-		} else {
-			void apiCommand.start({
-				to: { scale: 0, height: "0", display: "none" },
-			})
-			void apiButton.start({
-				to: { transform: "rotate(0deg)" },
-			})
-			displayRef.current = Display.Menu
-		}
-	}, [apiButton, apiCommand])
+		setIsCommand((prev) => !prev)
+	}, [])
 
 	useEffect(() => {
 		setIsJsEnabled(true)

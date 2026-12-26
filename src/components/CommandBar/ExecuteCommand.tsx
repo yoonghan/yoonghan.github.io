@@ -81,7 +81,7 @@ export function exec(
 		for (const key in AvailableInput) {
 			const synonym = AvailableInput[key].synonym
 			if (synonym) {
-				const found = synonym.find((elem) => elem === inputCommand)
+				const found = synonym.some((elem) => elem === inputCommand)
 				if (found) {
 					return key
 				}
