@@ -32,7 +32,6 @@ function Homepage() {
 					height={504}
 					alt="Wide view angle"
 					className={`${styles.clip} flex-1 absolute md:relative opacity-25 md:opacity-100`}
-					priority={true}
 					placeholder="blur"
 					blurDataURL="/img/homepage/girl-in-glass-blur.webp"
 				></Image>
