@@ -50,7 +50,7 @@ jobs:
           node_version: ${{ vars.NODE_VERSION }}
 
       - name: 💼 Auto commit on approved visual snapshots
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@v7
         id: auto-commit-action
         with:
           branch: "develop"
